@@ -6,10 +6,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-    res.send('Hello from the frontend server!');
+    res.send('Hello from the frontend server! with Jenkins pipeline');
 });
 
-app.post('submit', async (req, res) => {
+app.post('/submit', async (req, res) => {
     try {
         const formData = req.body;
 
