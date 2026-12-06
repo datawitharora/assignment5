@@ -1,5 +1,6 @@
 pipeline {
     agent any
+
     stages {
         stage('Pull Latest Code') {
             steps {
@@ -13,8 +14,8 @@ pipeline {
         }
         stage('Restart Express Frontend') {
             steps {
-                sh "sudo -u ubuntu pm2 restart express-frontend"
+                sh 'sudo -u ubuntu bash -c "PM2_HOME=/home/ubuntu/.pm2 pm2 restart express-frontend"'
             }
-        }S
+        }
     }
 }
