@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Pull Latest Code') {
             steps {
-                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/backend && git pull origin main'"
+                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/backend && git fetch origin && git reset --hard origin/main'"
             }
         }
         stage('Install Dependencies') {

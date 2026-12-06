@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Pull Latest Code') {
             steps {
-                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/frontend && git pull origin main'"
+                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/frontend && git fetch origin && git reset --hard origin/main'"
             }
         }
         stage('Install Dependencies') {
@@ -15,6 +15,6 @@ pipeline {
             steps {
                 sh "sudo -u ubuntu pm2 restart express-frontend"
             }
-        }
+        }S
     }
 }
